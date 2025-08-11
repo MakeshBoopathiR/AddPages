@@ -1,0 +1,294 @@
+/* General reset */
+* {
+  margin: 0;
+  padding: 0;
+  font-family: sans-serif;
+}
+
+body {
+  background: rgba(0,0,0,0.6) url("bg.jpg") center center fixed;
+  background-size: cover;
+  background-blend-mode: darken;
+}
+
+/* Header container */
+.container {
+  margin: auto;
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.container img {
+  cursor: pointer;
+}
+
+/* Navbar */
+.navbar ul li {
+  display: inline-block;
+  list-style: none;
+  margin: 0 20px;
+  margin-top: -100px;
+}
+
+.navbar ul li a, .navbar ul li label {
+  padding: 9px;
+  text-decoration: none;
+  color: #fff;
+  font-size: 20px;
+  transition: 1s;
+  cursor: pointer;
+}
+
+.navbar ul li a:hover, .navbar ul li label:hover {
+  background-color: rgb(252, 20, 140);
+}
+
+/* Home content */
+.content {
+  position: absolute;
+  color: #fff;
+  margin-top: -7%;
+  margin-left: 36%;
+}
+
+.search {
+  position: relative;
+  margin-top: 20%;
+  margin-left: 20%;
+}
+
+.search input {
+  padding: 20px;
+  width: 500px;
+  font-size: 20px;
+}
+
+.submit {
+  position: absolute;
+  margin-top: 2%;
+  margin-left: 20%;
+}
+
+.submit button {
+  padding: 15px 24px;
+  color: #fff;
+  background-color: rgb(113, 106, 212);
+}
+
+/* Main Tabs */
+.tab-container {
+  margin: 60px auto;
+  text-align: center;
+}
+
+input[type="radio"] {
+  display: none;
+}
+
+.tab-label {
+  display: inline-block;
+  padding: 10px 20px;
+  background: #ddd;
+  cursor: pointer;
+  margin-right: 2px;
+  font-weight: bold;
+}
+
+input[type="radio"]:checked + .tab-label {
+  background: #007BFF;
+  color: white;
+}
+
+.tab-content {
+  display: none;
+  padding: 15px;
+  color: #000000;
+  text-align: left;
+}
+
+.tab-content h2, li {
+  margin-left: 25%;
+  font-size: 200%;
+}
+
+#tab-bikes:checked ~ #content-bikes {
+  display: block;
+}
+
+#tab-scooters:checked ~ #content-scooters {
+  display: block;
+}
+.tab-content {
+  display: none;
+  padding: 15px;
+  animation: fadeSlide 0.4s ease forwards;
+  opacity: 0;
+  transform: translateY(10px);
+}
+@media (max-width: 768px) {
+  .sub-tab-label {
+    margin-left: 0;
+    display: block;
+    text-align: center;
+  }
+  .sub-tab-content div {
+    flex-direction: column;
+    text-align: center;
+  }
+  .search input {
+    width: 90%;
+  }
+}
+#star-rating {
+  user-select: none;
+  letter-spacing: 5px;
+}
+
+#star-rating span {
+  cursor: pointer;
+  font-size: 30px;
+  color: rgb(221, 0, 0);
+  transition: color 0.3s;
+}
+
+#star-rating span.hovered,
+#star-rating span.selected {
+  color: rgb(100, 100, 100);
+}
+
+
+.navbar ul li.active a {
+  background-color: rgb(252, 20, 140);
+  border-radius: 5px;
+}
+.sub-tab-content div {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  animation: slideIn 0.5s ease;
+}
+
+@keyframes slideIn {
+  from { transform: translateX(-20px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+.sub-tab-label:hover {
+  background: #c53838;
+  color: #fff;
+  transform: scale(1.05);
+  transition: 0.3s;
+}
+.sub-tab-content img {
+  transition: transform 0.3s ease;
+  border-radius: 10px;
+}
+
+.sub-tab-content img:hover {
+  transform: scale(1.05);
+}
+
+
+
+@keyframes fadeSlide {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+#tab-bikes:checked ~ #content-bikes,
+#tab-scooters:checked ~ #content-scooters {
+  display: block;
+}
+
+
+/* Sub-tabs */
+.sub-tab-label {
+  display: inline-block;
+  padding: 6px 15px;
+  background: #ffffff;
+  margin-top: 30px;
+  cursor: pointer;
+  border-radius: 0px;
+  font-size: 18px;
+  margin-left: 300px;
+  
+  
+}
+
+input[type="radio"]:checked + .sub-tab-label {
+  background: #007BFF;
+  color: rgb(248, 236, 236);
+}
+
+.sub-tab-content {
+  display: none;
+  margin-top: 10px;
+  justify-content: space-evenly;
+  color: #000000;
+}
+
+#bike-sports:checked ~ #bike-sports-content,
+#bike-cruiser:checked ~ #bike-cruiser-content,
+#bike-commuter:checked ~ #bike-commuter-content {
+  display: block;
+}
+
+#scooter-125:checked ~ #scooter-125-content,
+#scooter-150:checked ~ #scooter-150-content,
+#scooter-electric:checked ~ #scooter-electric-content {
+  display: block;
+}
+.sub-tab-content div {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: #fff;
+    font-size: 30px;
+}
+.video-container {
+    margin: 20px 0;
+    display: flex;
+    justify-content: center;
+}
+
+iframe {
+    max-width: 100%;
+    border-radius: 10px;
+
+
+}
+#about, #contact {
+  margin: 50px auto;
+  padding: 20px;
+  background: rgba(255, 255, 255, 0.7);
+  max-width: 800px;
+  text-align: center;
+  border-radius: 10px;
+}
+.cr{
+  color: #000000;
+ background:  rgba(255, 255, 255, 0.7);;
+  padding-top: 10px;
+  padding-bottom: 10px;
+  text-align: center;
+}
+#test-ride label {
+  font-weight: bold;
+  margin-top: 10px;
+  display: block;
+}
+
+#test-ride input, #test-ride select, #test-ride textarea {
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  box-sizing: border-box;
+}
+
+#test-ride button:hover {
+  background-color: #0056b3;
+  transition: background-color 0.3s ease;
+}
